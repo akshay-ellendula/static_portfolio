@@ -14,14 +14,14 @@ button{border:0;background:none;padding:0}
 a{text-decoration:none}
 a,header,footer,nav,.close,.row,.contact{display:flex;align-items:center}
 a,.close{min-height:44px;gap:6px;transition:color .2s,opacity .2s}
-a:hover{color:var(--link)}
+@media (hover:hover){a:hover{color:var(--link)}}
 svg{width:17px;height:17px;flex:none}
 :focus-visible{outline:3px solid #1785ed;outline-offset:5px;border-radius:10px}
 header,footer{justify-content:space-between;gap:16px;font-size:.93rem}
 header{padding:30px 0}
 .profile-photo{display:block;width:clamp(44px,5vw,52px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .contact{background:var(--ink);color:var(--bg);min-height:44px;border-radius:44px;padding:0 19px;font-weight:500;letter-spacing:-.02em}
-.contact:hover{color:var(--bg);opacity:.76}
+@media (hover:hover){.contact:hover{color:var(--bg);opacity:.76}}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 0 60px;text-align:center}
 h1,h2,p{margin:0}
 h1{font-size:clamp(3.25rem,6.9vw,6rem);letter-spacing:-.062em;line-height:1.06;font-weight:650}
@@ -34,12 +34,43 @@ h1{font-size:clamp(3.25rem,6.9vw,6rem);letter-spacing:-.062em;line-height:1.06;f
 .back,.front,.file{display:block;position:absolute}
 .back{inset:0 2% 1%;background:linear-gradient(165deg,var(--top),var(--base) 75%);clip-path:polygon(0 0,35% 0,38% 1%,45% 9%,48% 10%,94% 10%,97% 11%,99% 14%,100% 19%,100% 100%,0 100%);border-radius:8% / 10%}
 .back:after{content:"";position:absolute;top:12%;left:1%;right:1%;bottom:1%;background:linear-gradient(#0001,#0002);border-radius:7%}
-.front{inset:24% 0 0;transform-origin:bottom;transform:rotateX(-6deg);background:linear-gradient(175deg,var(--shine),var(--mid) 40%,var(--low));border-radius:7% / 12%;box-shadow:inset 0 2px 1px #ffffffa8,inset 0 -1px 1px #0002,inset 1px 0 1px #ffffff60,inset -1px 0 1px #ffffff60,0 -3px 7px #07102412,0 3px 5px #171b250e;transition:transform .38s cubic-bezier(.22,.75,.18,1)}
-.front:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(116deg,#ffffff27,transparent 50%,#ffffff12);box-shadow:inset 0 -3px 10px #ffffff25}
+.front {
+  inset: 24% 0 0;
+  transform-origin: bottom;
+  transform: rotateX(-6deg);
+  transition: transform .38s cubic-bezier(.22,.75,.18,1);
+  border-radius: 7% / 12%;
+  background: linear-gradient(165deg,var(--shine),var(--low));
+  box-shadow: inset 0 2px 1px #ffffffbf, inset 1px 0 1px #ffffff8c,
+              inset -1px -1px 2px #ffffff70, 0 5px 10px #17233616;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .front {
+    -webkit-backdrop-filter: blur(8px) saturate(145%);
+    backdrop-filter: blur(8px) saturate(145%);
+    background: linear-gradient(165deg,
+      color-mix(in srgb,var(--shine) 48%,transparent),
+      color-mix(in srgb,var(--mid) 62%,transparent) 50%,
+      color-mix(in srgb,var(--low) 85%,transparent));
+  }
+}
+.front:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg,#fff5,transparent 38%,transparent 66%,#ffffff26);
+  box-shadow: inset 0 -4px 9px #ffffff33;
+  pointer-events: none;
+}
 .blue{--top:#78caff;--base:#187ec9;--shine:#a4e0ff;--mid:#66bdf9;--low:#42a3ef}
 .gold{--top:#ffd26b;--base:#d6982c;--shine:#ffe6a0;--mid:#ffd260;--low:#f8b43a}
 .rose{--top:#ffada4;--base:#d85552;--shine:#ffc3b6;--mid:#ff998e;--low:#fc746f}
-.file{width:55%;aspect-ratio:.91;left:22.5%;top:11%;border-radius:10%;box-shadow:0 2px 5px #0002,0 0 0 1px #0000000d;background:#fff;color:#16161a;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.18,.82,.24,1.1),translate .2s,box-shadow .32s;overflow:hidden;container-type:inline-size}
+.file{width:55%;aspect-ratio:.91;left:22.5%;top:11%;border-radius:10%;box-shadow:0 2px 5px #0002,0 0 0 1px #0000000d;background:#fff;color:#16161a;transform-origin:50% 100%;transition:filter .25s,opacity .25s,transform .4s cubic-bezier(.18,.82,.24,1.1),translate .2s,box-shadow .32s;overflow:hidden;container-type:inline-size}
+.folder:not(.over,.preview,:has(:focus-visible)) .file {
+  filter: blur(5px);
+  opacity: .7;
+}
 .file.left{transform:translateX(-19%) rotate(-7deg)}
 .file.right{transform:translateX(19%) rotate(7deg)}
 .file.centre{transform:translateY(-5%)}
@@ -54,12 +85,12 @@ h1{font-size:clamp(3.25rem,6.9vw,6rem);letter-spacing:-.062em;line-height:1.06;f
 .file.pdf b{color:#c43427}
 .title{display:block;margin-top:24px}
 .count{display:block;font-size:.86rem;letter-spacing:-.01em;color:var(--sub);font-weight:400;margin-top:3px}
-.folder:is(.over,:has(:focus-visible),.opening) .front{transform:rotateX(-28deg) scaleY(.93)}
-.folder:is(.over,:has(:focus-visible),.opening) .left{transform:translate(-45%,-62%) rotate(-13deg)}
-.folder:is(.over,:has(:focus-visible),.opening) .right{transform:translate(45%,-62%) rotate(13deg)}
-.folder:is(.over,:has(:focus-visible),.opening) .centre{transform:translateY(-65%)}
-.folder:is(.over,:has(:focus-visible),.opening) .file{box-shadow:0 6px 15px #1318271c,0 0 0 1px #0001}
-.folder:is(.over,:has(:focus-visible),.opening) .art{transform:translateY(-5px)}
+.folder:is(.over,:has(:focus-visible),.preview) .front{transform:rotateX(-28deg) scaleY(.93)}
+.folder:is(.over,:has(:focus-visible),.preview) .left{transform:translate(-45%,-62%) rotate(-13deg)}
+.folder:is(.over,:has(:focus-visible),.preview) .right{transform:translate(45%,-62%) rotate(13deg)}
+.folder:is(.over,:has(:focus-visible),.preview) .centre{transform:translateY(-65%)}
+.folder:is(.over,:has(:focus-visible),.preview) .file{box-shadow:0 6px 15px #1318271c,0 0 0 1px #0001}
+.folder:is(.over,:has(:focus-visible),.preview) .art{transform:translateY(-5px)}
 footer{padding:19px 0 26px;color:var(--sub);border-top:1px solid var(--line)}
 nav{gap:28px}
 footer svg{width:14px;height:14px}
@@ -95,14 +126,21 @@ dialog{padding:24px}
 .trigger{width:100%;letter-spacing:inherit}
 .trigger:before{content:"";position:absolute;inset:0;border-radius:14px}
 .art{pointer-events:none}
-.over .file,.folder:has(:focus-visible) .file{pointer-events:auto}
-.file:is(:hover,:focus-visible){translate:0 -8%;z-index:1}
-.file.right{transition-delay:40ms,0ms,0ms}
+
+.folder:is(.over,.preview,:has(:focus-visible)) .file{pointer-events:auto}
+.folder.preview .front{pointer-events:auto;cursor:pointer}
+.folder.preview{z-index:1}
+.file:active{opacity:.82}
+@media (hover:hover){
+  .file:hover{translate:0 -8%;z-index:1}
+}
+.file:focus-visible{translate:0 -8%;z-index:1}
+.file.right{transition-delay:0ms,0ms,40ms,0ms,0ms}
 .file svg{margin-top:13%}
 .file b{font-size:10.5cqw}
 .file{align-content:start}
 .front{z-index:2;display:grid;place-items:center}
-.front svg{width:22%;height:auto;aspect-ratio:1;color:var(--base);opacity:.68;filter:drop-shadow(0 1px 0 #ffffff88)}
+.front svg{width:22%;height:auto;aspect-ratio:1;color:color-mix(in srgb,var(--base) 80%,black);opacity:.86;filter:drop-shadow(0 1px 0 #ffffff88)}
 .trigger:focus-visible{outline:0}
 .trigger:focus-visible:before{outline:3px solid #147ee5;outline-offset:6px}
 </style>
@@ -139,6 +177,24 @@ const folders=[
 ]
 const dialog=document.querySelector('dialog'), closeButton=dialog.querySelector('button')
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
+
+let preview = null;
+
+function dismissPreview() {
+  if (!preview) return;
+  preview.classList.remove('preview');
+  preview.querySelector('.trigger').setAttribute('aria-expanded', 'false');
+  preview = null;
+}
+
+document.addEventListener('pointerdown', event => {
+  if (!preview?.contains(event.target)) dismissPreview();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') dismissPreview();
+});
+window.addEventListener('pagehide', dismissPreview);
+
 for(const [title,colour,files,items] of folders){
  const button=document.createElement('div')
  button.className='folder '+colour
@@ -168,17 +224,33 @@ for(const [title,colour,files,items] of folders){
  cover.innerHTML=icon({blue:'code',gold:'work',rose:'doc'}[colour])
  art.append(cover)
  document.querySelector('.folders').append(button)
- button.onpointerenter=e=>{if(e.pointerType!=='touch')button.classList.add('over')}
- button.onpointerleave=()=>button.classList.remove('over')
- trigger.onclick=e=>{
-  if(button.classList.contains('opening'))return
-  button.classList.add('opening')
-  setTimeout(()=>{
-   button.classList.remove('opening','over')
-   show(items)
-  },e.detail&&!button.classList.contains("over")&&!matchMedia('(prefers-reduced-motion: reduce)').matches?430:0)
- }
+
+ trigger.setAttribute('aria-expanded', 'false');
+ button.onpointerenter = event => {
+   if (event.pointerType === 'mouse') button.classList.add('over');
+ };
+ button.onpointerleave = () => button.classList.remove('over');
+
+ // Safari can send a MouseEvent for click. Record the original pointer type.
+ let touch = false;
+ trigger.onpointerdown = event => {
+   touch = event.pointerType === 'touch' || event.pointerType === 'pen';
+ };
+ trigger.onclick = event => {
+   if (event.detail && touch && preview !== button) {
+     dismissPreview();
+     preview = button;
+     button.classList.add('preview');
+     trigger.setAttribute('aria-expanded', 'true');
+     return;
+   }
+   show(items);
+ };
+ // The cover overlaps the lower edges of the cards when the folder is open.
+ cover.onclick = () => show(items);
  function show(entries){
+   dismissPreview();
+   button.classList.remove('over');
    if(dialog.open)return
    dialog.querySelector('h2').textContent=title
    document.querySelector('#entries').innerHTML=entries.map(([name,description,url])=>{
